@@ -14,7 +14,7 @@ body { background: #eef2f7; }
 .question { font-size: 32px; font-weight: bold; margin: 20px 0; }
 input { text-align: center; font-size: 20px; border-radius: 10px !important; }
 .result { font-size: 18px; font-weight: bold; }
-.timer { font-size: 20px; font-weight: bold; color: red; }
+.timer { font-size: 22px; font-weight: bold; color: red; }
 </style>
 </head>
 
@@ -25,7 +25,7 @@ input { text-align: center; font-size: 20px; border-radius: 10px !important; }
     
 <h5 class="text-center mb-2">Latihan Matematika</h5>
 
-<div class="text-center timer mb-2">⏱ <span id="time">60</span>s</div>
+<div class="text-center timer mb-2">⏱ <span id="time">05:00</span></div>
 
 <div class="d-grid gap-2 mb-3">
     <button class="btn btn-primary" onclick="startGame(2)">2 Angka</button>
@@ -62,14 +62,20 @@ let wrong = 0;
 let total = 0;
 let answered = false;
 let timer;
-let timeLeft = 60;
+let timeLeft = 300; // 5 menit
+
+function formatTime(seconds) {
+    let minutes = Math.floor(seconds / 60);
+    let secs = seconds % 60;
+    return String(minutes).padStart(2, '0') + ":" + String(secs).padStart(2, '0');
+}
 
 function startGame(mode) {
     currentMode = mode;
     correct = 0;
     wrong = 0;
     total = 0;
-    timeLeft = 60;
+    timeLeft = 300;
 
     updateScore();
     startTimer();
@@ -78,9 +84,11 @@ function startGame(mode) {
 
 function startTimer() {
     clearInterval(timer);
+    document.getElementById("time").innerText = formatTime(timeLeft);
+
     timer = setInterval(() => {
         timeLeft--;
-        document.getElementById("time").innerText = timeLeft;
+        document.getElementById("time").innerText = formatTime(timeLeft);
 
         if (timeLeft <= 0) {
             clearInterval(timer);
@@ -175,15 +183,15 @@ function resetGame() {
     location.reload();
 }
 
-// 🔥 ENTER SMART CONTROL
+// ENTER SMART CONTROL
 document.getElementById("answer").addEventListener("keydown", function(e) {
     if (e.key === "Enter") {
         e.preventDefault();
 
         if (!answered) {
-            checkAnswer(); // enter pertama = jawab
+            checkAnswer();
         } else {
-            nextQuestion(); // enter kedua = next
+            nextQuestion();
         }
     }
 });
